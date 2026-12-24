@@ -1,0 +1,1601 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<meta name="theme-color" content="#0f172a">
+<title>AngsuranKu — Pendataan Anggota Modern</title>
+<style>
+  :root {
+    --bg: #0f172a;
+    --surface: #1e293b;
+    --surface-2: #0f172a;
+    --surface-hover: #263349;
+    --border: #334155;
+    --border-light: #475569;
+    --text: #f8fafc;
+    --text-secondary: #94a3b8;
+    --text-muted: #64748b;
+    --primary: #3b82f6;
+    --primary-hover: #2563eb;
+    --primary-soft: rgba(59, 130, 246, 0.16);
+    --success: #10b981;
+    --success-soft: rgba(16, 185, 129, 0.16);
+    --danger: #f43f5e;
+    --danger-soft: rgba(244, 63, 94, 0.16);
+    --radius-xl: 18px;
+    --radius-lg: 14px;
+    --radius-md: 11px;
+    --radius-sm: 8px;
+  }
+
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    background-color: #0b1120;
+    color: var(--text);
+    line-height: 1.45;
+    padding: 12px 12px 48px;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  .app-shell {
+    max-width: 500px;
+    margin: 0 auto;
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: 22px;
+    overflow: hidden;
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.45);
+  }
+
+  /* Header */
+  .top-header {
+    padding: 14px 16px;
+    background: #131c31;
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+  }
+
+  .brand-left {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    min-width: 0;
+  }
+
+  .brand-logo {
+    width: 38px;
+    height: 38px;
+    border-radius: 11px;
+    background: linear-gradient(135deg, #4f46e5, #3b82f6);
+    color: #fff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    box-shadow: 0 4px 12px rgba(59, 130, 246, 0.35);
+  }
+
+  .brand-texts {
+    min-width: 0;
+  }
+
+  .brand-texts h1 {
+    font-size: 1rem;
+    font-weight: 800;
+    color: #fff;
+    letter-spacing: -0.01em;
+  }
+
+  .brand-texts p {
+    font-size: 0.75rem;
+    color: var(--text-secondary);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .main-body {
+    padding: 14px 16px 20px;
+  }
+
+  /* Buttons */
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    border-radius: var(--radius-md);
+    padding: 9px 14px;
+    font-size: 0.84rem;
+    font-weight: 600;
+    cursor: pointer;
+    border: 1px solid transparent;
+    transition: all 0.15s ease;
+    white-space: nowrap;
+  }
+
+  .btn:active {
+    transform: scale(0.97);
+  }
+
+  .btn-primary {
+    background: var(--primary);
+    color: #fff;
+  }
+
+  .btn-primary:hover {
+    background: var(--primary-hover);
+  }
+
+  .btn-dark-outline {
+    background: var(--surface);
+    color: var(--text);
+    border-color: var(--border-light);
+  }
+
+  .btn-dark-outline:hover {
+    background: var(--surface-hover);
+  }
+
+  .btn-success {
+    background: var(--success);
+    color: #fff;
+  }
+
+  .btn-danger-soft {
+    background: var(--danger-soft);
+    color: #fda4af;
+    border-color: rgba(244, 63, 94, 0.3);
+  }
+
+  .btn-sm {
+    padding: 7px 12px;
+    font-size: 0.8rem;
+    border-radius: 9px;
+  }
+
+  .btn-block {
+    width: 100%;
+    padding: 12px 16px;
+    font-size: 0.88rem;
+  }
+
+  /* Inline Form Card (Tambah Anggota & Tambah Transaksi) */
+  .inline-form-card {
+    background: var(--surface);
+    border: 1px solid var(--border-light);
+    border-radius: var(--radius-xl);
+    padding: 15px;
+    margin-bottom: 14px;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.25);
+  }
+
+  .inline-form-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 12px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .inline-form-title {
+    font-size: 0.94rem;
+    font-weight: 700;
+    color: #fff;
+  }
+
+  .inline-form-sub {
+    font-size: 0.74rem;
+    color: var(--text-secondary);
+    margin-top: 2px;
+  }
+
+  .total-badge-pill {
+    background: var(--primary-soft);
+    border: 1px solid rgba(59, 130, 246, 0.35);
+    color: #93c5fd;
+    font-size: 0.75rem;
+    font-weight: 700;
+    padding: 4px 10px;
+    border-radius: 999px;
+    flex-shrink: 0;
+  }
+
+  .field-group {
+    margin-bottom: 11px;
+  }
+
+  .field-group label {
+    display: block;
+    font-size: 0.76rem;
+    font-weight: 600;
+    color: #cbd5e1;
+    margin-bottom: 5px;
+  }
+
+  .dark-input, .dark-select {
+    width: 100%;
+    padding: 10px 12px;
+    border-radius: var(--radius-md);
+    border: 1px solid var(--border);
+    background: var(--surface-2);
+    color: #fff;
+    font-size: 0.88rem;
+    font-weight: 500;
+    outline: none;
+    color-scheme: dark;
+  }
+
+  .dark-input:focus, .dark-select:focus {
+    border-color: var(--primary);
+    box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.18);
+  }
+
+  .dark-input::placeholder {
+    color: var(--text-muted);
+  }
+
+  /* Stepper Input (- / +) */
+  .stepper-box {
+    display: flex;
+    align-items: center;
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-md);
+    overflow: hidden;
+  }
+
+  .stepper-prefix {
+    padding: 0 10px 0 12px;
+    font-size: 0.82rem;
+    font-weight: 700;
+    color: var(--text-secondary);
+    user-select: none;
+  }
+
+  .stepper-input {
+    flex: 1;
+    min-width: 0;
+    border: none;
+    background: transparent;
+    color: #fff;
+    font-size: 0.9rem;
+    font-weight: 700;
+    padding: 10px 6px;
+    text-align: right;
+    outline: none;
+  }
+
+  .stepper-suffix {
+    padding: 0 8px 0 4px;
+    font-size: 0.8rem;
+    color: var(--text-secondary);
+    font-weight: 600;
+  }
+
+  .stepper-btn {
+    width: 36px;
+    height: 38px;
+    border: none;
+    border-left: 1px solid var(--border);
+    background: #162033;
+    color: #cbd5e1;
+    font-size: 1rem;
+    font-weight: 700;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+
+  .stepper-btn:active {
+    background: var(--primary);
+    color: #fff;
+  }
+
+  .form-footer-row {
+    display: flex;
+    justify-content: flex-end;
+    gap: 8px;
+    margin-top: 14px;
+  }
+
+  /* Search Bar */
+  .search-wrap {
+    position: relative;
+    margin-bottom: 12px;
+  }
+
+  .search-wrap svg {
+    position: absolute;
+    left: 12px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: var(--text-muted);
+    pointer-events: none;
+  }
+
+  .search-wrap input {
+    width: 100%;
+    padding: 10px 12px 10px 36px;
+    border-radius: var(--radius-md);
+    border: 1px solid var(--border);
+    background: var(--surface);
+    color: #fff;
+    font-size: 0.86rem;
+    outline: none;
+  }
+
+  .search-wrap input:focus {
+    border-color: var(--primary);
+  }
+
+  /* Member List Card (Matches Screenshot 3) */
+  .member-list {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .member-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    padding: 12px 14px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    cursor: pointer;
+    transition: border-color 0.15s, background 0.15s;
+  }
+
+  .member-card:hover {
+    border-color: var(--primary);
+    background: var(--surface-hover);
+  }
+
+  .member-left {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    min-width: 0;
+    flex: 1;
+  }
+
+  .member-avatar {
+    width: 38px;
+    height: 38px;
+    border-radius: 10px;
+    background: linear-gradient(135deg, #4f46e5, #2563eb);
+    color: #fff;
+    font-weight: 800;
+    font-size: 0.88rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+
+  .member-texts {
+    min-width: 0;
+    flex: 1;
+  }
+
+  .member-name {
+    font-size: 0.94rem;
+    font-weight: 700;
+    color: #fff;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .member-meta-line {
+    font-size: 0.76rem;
+    color: var(--text-secondary);
+    margin-top: 2px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .member-meta-line strong {
+    color: #60a5fa;
+    font-weight: 700;
+  }
+
+  .tagihan-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    background: var(--primary-soft);
+    color: #93c5fd;
+    border: 1px solid rgba(59, 130, 246, 0.3);
+    padding: 5px 9px;
+    border-radius: 8px;
+    font-size: 0.74rem;
+    font-weight: 700;
+    flex-shrink: 0;
+  }
+
+  /* Hero Detail Card (Matches Screenshot 4 & 5) */
+  .hero-detail-card {
+    background: linear-gradient(135deg, #1e1b4b 0%, #252262 60%, #172554 100%);
+    border: 1px solid rgba(99, 102, 241, 0.35);
+    border-radius: var(--radius-xl);
+    padding: 15px;
+    margin-bottom: 12px;
+  }
+
+  .hero-top {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 10px;
+  }
+
+  .hero-name {
+    font-size: 1.15rem;
+    font-weight: 800;
+    color: #fff;
+  }
+
+  .hero-tenor {
+    display: inline-block;
+    margin-top: 4px;
+    padding: 2px 10px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.14);
+    color: #e0e7ff;
+    font-size: 0.74rem;
+    font-weight: 600;
+  }
+
+  .hero-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px;
+    margin-top: 14px;
+    background: rgba(15, 23, 42, 0.45);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: var(--radius-md);
+    padding: 9px 6px;
+  }
+
+  .hero-cell {
+    text-align: center;
+  }
+
+  .hero-cell-label {
+    font-size: 0.65rem;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: #cbd5e1;
+    font-weight: 600;
+  }
+
+  .hero-cell-val {
+    font-size: 0.82rem;
+    font-weight: 800;
+    margin-top: 2px;
+    word-break: break-word;
+  }
+
+  .c-total { color: #ffffff; }
+  .c-paid { color: #34d399; }
+  .c-rem { color: #fb7185; }
+
+  .hero-prog-head {
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.72rem;
+    color: #cbd5e1;
+    margin-top: 11px;
+    margin-bottom: 5px;
+    font-weight: 600;
+  }
+
+  .hero-prog-track {
+    width: 100%;
+    height: 5px;
+    background: rgba(255, 255, 255, 0.16);
+    border-radius: 999px;
+    overflow: hidden;
+  }
+
+  .hero-prog-fill {
+    height: 100%;
+    background: linear-gradient(90deg, #34d399, #38bdf8);
+    border-radius: 999px;
+    transition: width 0.25s ease;
+  }
+
+  /* Dark Section Panels */
+  .panel-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    padding: 12px 14px;
+    margin-bottom: 12px;
+  }
+
+  .panel-label {
+    font-size: 0.78rem;
+    font-weight: 700;
+    color: #cbd5e1;
+    margin-bottom: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  /* Platform Chips */
+  .plat-chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+
+  .plat-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 5px 10px;
+    border-radius: 8px;
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    font-size: 0.78rem;
+    font-weight: 600;
+    color: #f8fafc;
+  }
+
+  .plat-dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    flex-shrink: 0;
+  }
+
+  .plat-amt {
+    color: #60a5fa;
+    font-weight: 700;
+  }
+
+  /* Paid Row with Stepper + Simpan */
+  .paid-action-row {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+  }
+
+  /* Transaction List Items (Matches Screenshot 5: Platform, Rp • dd/mmm, Lunas button, Trash icon) */
+  .tx-list {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+  }
+
+  .tx-card {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 9px 10px;
+    border-radius: var(--radius-md);
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    gap: 8px;
+  }
+
+  .tx-card.is-paid {
+    border-color: rgba(16, 185, 129, 0.4);
+    background: rgba(16, 185, 129, 0.06);
+  }
+
+  .tx-left {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    min-width: 0;
+    flex: 1;
+  }
+
+  .tx-icon-box {
+    width: 30px;
+    height: 30px;
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.75rem;
+    font-weight: 800;
+    flex-shrink: 0;
+  }
+
+  .tx-texts {
+    min-width: 0;
+    flex: 1;
+  }
+
+  .tx-name {
+    font-size: 0.88rem;
+    font-weight: 700;
+    color: #fff;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .tx-sub {
+    font-size: 0.76rem;
+    color: var(--text-secondary);
+    margin-top: 1px;
+  }
+
+  .tx-sub strong {
+    color: #e2e8f0;
+    font-weight: 700;
+  }
+
+  .tx-right-actions {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    flex-shrink: 0;
+  }
+
+  .lunas-btn {
+    border: 1px solid var(--border-light);
+    background: var(--surface);
+    color: #cbd5e1;
+    font-size: 0.72rem;
+    font-weight: 700;
+    padding: 5px 8px;
+    border-radius: 7px;
+    cursor: pointer;
+  }
+
+  .lunas-btn.active {
+    background: var(--success-soft);
+    border-color: var(--success);
+    color: #34d399;
+  }
+
+  .trash-btn {
+    width: 28px;
+    height: 28px;
+    border-radius: 7px;
+    border: none;
+    background: transparent;
+    color: var(--text-secondary);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+  }
+
+  .trash-btn:hover {
+    background: var(--danger-soft);
+    color: #fb7185;
+  }
+
+  /* Bottom Action Buttons */
+  .bottom-stack {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin-top: 12px;
+  }
+
+  .grid-2 {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+  }
+
+  /* Empty Box */
+  .empty-state {
+    text-align: center;
+    padding: 34px 16px;
+    border: 1px dashed var(--border-light);
+    border-radius: var(--radius-lg);
+    background: rgba(30, 41, 59, 0.45);
+  }
+
+  .empty-title {
+    font-size: 0.92rem;
+    font-weight: 700;
+    color: #fff;
+    margin-bottom: 4px;
+  }
+
+  .empty-desc {
+    font-size: 0.8rem;
+    color: var(--text-secondary);
+  }
+
+  /* Confirmation Pop-Up Modal */
+  .modal-backdrop {
+    position: fixed;
+    inset: 0;
+    background: rgba(2, 6, 23, 0.72);
+    backdrop-filter: blur(4px);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 16px;
+    z-index: 80;
+  }
+
+  .modal-backdrop.active {
+    display: flex;
+  }
+
+  .confirm-card {
+    background: var(--surface);
+    border: 1px solid var(--border-light);
+    border-radius: var(--radius-xl);
+    width: 100%;
+    max-width: 380px;
+    padding: 18px;
+    box-shadow: 0 20px 35px rgba(0, 0, 0, 0.5);
+    animation: popScale 0.16s ease-out;
+  }
+
+  @keyframes popScale {
+    from { opacity: 0; transform: scale(0.94); }
+    to { opacity: 1; transform: scale(1); }
+  }
+
+  .confirm-card h3 {
+    font-size: 1rem;
+    font-weight: 800;
+    color: #fff;
+    margin-bottom: 8px;
+  }
+
+  .confirm-card p {
+    font-size: 0.86rem;
+    color: #cbd5e1;
+    line-height: 1.5;
+  }
+
+  .confirm-btns {
+    display: flex;
+    justify-content: flex-end;
+    gap: 8px;
+    margin-top: 16px;
+  }
+
+  .toast {
+    position: fixed;
+    bottom: 22px;
+    left: 50%;
+    transform: translateX(-50%) translateY(60px);
+    background: #f8fafc;
+    color: #0f172a;
+    padding: 10px 16px;
+    border-radius: 999px;
+    font-size: 0.82rem;
+    font-weight: 700;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.4);
+    opacity: 0;
+    transition: all 0.2s ease;
+    z-index: 120;
+    pointer-events: none;
+    white-space: nowrap;
+  }
+
+  .toast.show {
+    transform: translateX(-50%) translateY(0);
+    opacity: 1;
+  }
+</style>
+</head>
+<body>
+
+<div class="app-shell">
+  <!-- TOP HEADER -->
+  <div class="top-header">
+    <div class="brand-left">
+      <div class="brand-logo" id="brandIconBox">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="5" width="20" height="14" rx="3"/><line x1="2" y1="10" x2="22" y2="10"/></svg>
+      </div>
+      <div class="brand-texts">
+        <h1 id="headerTitle">AngsuranKu</h1>
+        <p id="headerSubtitle">0 anggota terdaftar</p>
+      </div>
+    </div>
+    <button class="btn btn-primary btn-sm" id="btnToggleAddMember" onclick="toggleAddMemberCard()">+ Anggota</button>
+    <button class="btn btn-dark-outline btn-sm" id="btnHeaderBack" style="display:none;" onclick="renderHome()">← Kembali</button>
+  </div>
+
+  <div class="main-body">
+    <!-- HOME VIEW -->
+    <div id="homeView">
+      <!-- INLINE ADD MEMBER CARD (Matches Screenshot 1) -->
+      <div id="addMemberCard" class="inline-form-card" style="display:none;">
+        <div class="inline-form-head">
+          <div>
+            <div class="inline-form-title">Tambah Anggota Angsuran Baru</div>
+            <div class="inline-form-sub">Lengkapi data anggota & jadwal awal</div>
+          </div>
+          <span class="total-badge-pill" id="addMemberTotalBadge">Total: Rp 0</span>
+        </div>
+
+        <div class="field-group">
+          <label>Nama anggota baru</label>
+          <input type="text" class="dark-input" id="newMemberName" placeholder="Contoh: Rina Marlina">
+        </div>
+
+        <div class="field-group">
+          <label>Sumber awal</label>
+          <select class="dark-select" id="newMemberPlatform" onchange="toggleCustomInput('newMemberPlatform', 'newMemberPlatformCustom')">
+            <option value="Shopee">Shopee</option>
+            <option value="Kredivo">Kredivo</option>
+            <option value="TikTok">TikTok</option>
+            <option value="Akulaku">Akulaku</option>
+            <option value="Pinjam Cash">Pinjam Cash</option>
+            <option value="Lainnya">Lainnya (Ketik Manual)</option>
+          </select>
+          <input type="text" class="dark-input" id="newMemberPlatformCustom" placeholder="Nama platform..." style="display:none; margin-top:7px;">
+        </div>
+
+        <div class="field-group">
+          <label>Tanggal jatuh tempo</label>
+          <input type="date" class="dark-input" id="newMemberDueDate">
+        </div>
+
+        <div class="field-group">
+          <label>Nominal per bulan (Rp)</label>
+          <div class="stepper-box">
+            <span class="stepper-prefix">Rp</span>
+            <input type="number" class="stepper-input" id="newMemberAmount" min="0" value="0" oninput="updateAddMemberTotalBadge()">
+            <button type="button" class="stepper-btn" onclick="stepInput('newMemberAmount', -50000, 0, updateAddMemberTotalBadge)">−</button>
+            <button type="button" class="stepper-btn" onclick="stepInput('newMemberAmount', 50000, 0, updateAddMemberTotalBadge)">+</button>
+          </div>
+        </div>
+
+        <div class="field-group">
+          <label>Jumlah bulan</label>
+          <div class="stepper-box">
+            <input type="number" class="stepper-input" id="newMemberMonths" min="1" value="1" oninput="updateAddMemberTotalBadge()">
+            <span class="stepper-suffix">Bln</span>
+            <button type="button" class="stepper-btn" onclick="stepInput('newMemberMonths', -1, 1, updateAddMemberTotalBadge)">−</button>
+            <button type="button" class="stepper-btn" onclick="stepInput('newMemberMonths', 1, 1, updateAddMemberTotalBadge)">+</button>
+          </div>
+        </div>
+
+        <div class="form-footer-row">
+          <button type="button" class="btn btn-dark-outline btn-sm" onclick="toggleAddMemberCard(false)">Batal</button>
+          <button type="button" class="btn btn-primary btn-sm" onclick="handleSaveMemberClick()">✓ Simpan Anggota</button>
+        </div>
+      </div>
+
+      <!-- SEARCH INPUT -->
+      <div class="search-wrap">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+        <input type="text" id="searchInput" placeholder="Cari nama atau program anggota..." oninput="renderHome()">
+      </div>
+
+      <!-- MEMBER LIST -->
+      <div id="memberList" class="member-list"></div>
+    </div>
+
+    <!-- DETAIL VIEW -->
+    <div id="detailView" style="display:none;"></div>
+  </div>
+</div>
+
+<!-- CONFIRMATION POP-UP MODAL -->
+<div class="modal-backdrop" id="confirmModal">
+  <div class="confirm-card">
+    <h3 id="confirmTitle">Konfirmasi</h3>
+    <p id="confirmMessage">Apakah Anda yakin?</p>
+    <div class="confirm-btns">
+      <button type="button" class="btn btn-dark-outline btn-sm" onclick="closeConfirmModal()">Batal</button>
+      <button type="button" class="btn btn-primary btn-sm" id="confirmOkBtn">Ya, Lanjutkan</button>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+  const STORAGE_KEY = 'angsuranku_dark_exact_v1';
+
+  let members = [];
+  let activeMemberId = null;
+  let isAddMemberOpen = false;
+  let isAddTxOpen = false;
+  let pendingConfirmFn = null;
+
+  function loadData() {
+    try {
+      const raw = localStorage.getItem(STORAGE_KEY);
+      if (raw) {
+        members = JSON.parse(raw);
+      } else {
+        members = [];
+        saveData();
+      }
+    } catch (e) {
+      members = [];
+    }
+  }
+
+  function saveData() {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(members));
+  }
+
+  function getDatePlusDays(days) {
+    const d = new Date();
+    d.setDate(d.getDate() + days);
+    const yyyy = d.getFullYear();
+    const mm = String(d.getMonth() + 1).padStart(2, '0');
+    const dd = String(d.getDate()).padStart(2, '0');
+    return `${yyyy}-${mm}-${dd}`;
+  }
+
+  function getCurrentMonthYearLabel() {
+    const months = ['Januari', 'Februari', 'Maret', 'April', 'Mei', 'Juni', 'Juli', 'Agustus', 'September', 'Oktober', 'November', 'Desember'];
+    const d = new Date();
+    return `${months[d.getMonth()]} ${d.getFullYear()}`;
+  }
+
+  function formatRupiah(num) {
+    const val = Number(num) || 0;
+    return 'Rp ' + val.toLocaleString('id-ID');
+  }
+
+  function formatCompactRp(num) {
+    const val = Number(num) || 0;
+    if (val >= 1000000) {
+      const jt = val / 1000000;
+      return 'Rp ' + (Number.isInteger(jt) ? jt : jt.toFixed(1).replace('.', ',')) + 'jt';
+    }
+    if (val >= 1000) {
+      const rb = val / 1000;
+      return 'Rp ' + (Number.isInteger(rb) ? rb : rb.toFixed(0)) + 'rb';
+    }
+    return 'Rp ' + val.toLocaleString('id-ID');
+  }
+
+  function formatDateShort(dateStr) {
+    if (!dateStr) return '-';
+    const monthsId = ['Jan', 'Feb', 'Mar', 'Apr', 'Mei', 'Jun', 'Jul', 'Agu', 'Sep', 'Okt', 'Nov', 'Des'];
+    const parts = dateStr.split('-');
+    if (parts.length !== 3) return dateStr;
+    const day = parts[2].padStart(2, '0');
+    const monthIdx = parseInt(parts[1], 10) - 1;
+    const monthName = monthsId[monthIdx] || parts[1];
+    return `${day}/${monthName}`;
+  }
+
+  function getInitials(name) {
+    const parts = (name || '?').trim().split(/\s+/);
+    if (parts.length === 1) return parts[0].substring(0, 2).toUpperCase();
+    return (parts[0][0] + parts[1][0]).toUpperCase();
+  }
+
+  function getPlatformBadgeStyle(platform) {
+    const p = (platform || '').toLowerCase();
+    if (p.includes('shopee')) return 'background:rgba(249,115,22,0.2); color:#fb923c;';
+    if (p.includes('kredivo')) return 'background:rgba(59,130,246,0.2); color:#60a5fa;';
+    if (p.includes('tiktok')) return 'background:rgba(148,163,184,0.2); color:#f8fafc;';
+    if (p.includes('akulaku')) return 'background:rgba(239,68,68,0.2); color:#f87171;';
+    if (p.includes('pinjam')) return 'background:rgba(16,185,129,0.2); color:#34d399;';
+    return 'background:rgba(99,102,241,0.2); color:#a5b4fc;';
+  }
+
+  function getPlatformDotColor(platform) {
+    const p = (platform || '').toLowerCase();
+    if (p.includes('shopee')) return '#fb923c';
+    if (p.includes('kredivo')) return '#60a5fa';
+    if (p.includes('tiktok')) return '#f8fafc';
+    if (p.includes('akulaku')) return '#f87171';
+    if (p.includes('pinjam')) return '#34d399';
+    return '#a5b4fc';
+  }
+
+  function showToast(msg) {
+    const t = document.getElementById('toast');
+    t.textContent = msg;
+    t.classList.add('show');
+    clearTimeout(window._toastTimer);
+    window._toastTimer = setTimeout(() => {
+      t.classList.remove('show');
+    }, 2400);
+  }
+
+  function showConfirmPopup(title, message, onConfirm, btnClass = 'btn-primary') {
+    document.getElementById('confirmTitle').textContent = title;
+    document.getElementById('confirmMessage').textContent = message;
+    const okBtn = document.getElementById('confirmOkBtn');
+    okBtn.className = 'btn btn-sm ' + btnClass;
+    pendingConfirmFn = onConfirm;
+    document.getElementById('confirmModal').classList.add('active');
+  }
+
+  function closeConfirmModal() {
+    document.getElementById('confirmModal').classList.remove('active');
+    pendingConfirmFn = null;
+  }
+
+  document.getElementById('confirmOkBtn').addEventListener('click', function() {
+    const fn = pendingConfirmFn;
+    closeConfirmModal();
+    if (typeof fn === 'function') fn();
+  });
+
+  function stepInput(inputId, delta, minVal, callback) {
+    const el = document.getElementById(inputId);
+    if (!el) return;
+    const current = parseFloat(el.value) || 0;
+    const next = Math.max(minVal, current + delta);
+    el.value = next;
+    if (typeof callback === 'function') callback();
+  }
+
+  function toggleCustomInput(selectId, inputId) {
+    const sel = document.getElementById(selectId).value;
+    const inp = document.getElementById(inputId);
+    inp.style.display = sel === 'Lainnya' ? 'block' : 'none';
+  }
+
+  function updateAddMemberTotalBadge() {
+    const amt = parseFloat(document.getElementById('newMemberAmount').value) || 0;
+    document.getElementById('addMemberTotalBadge').textContent = 'Total: ' + formatRupiah(amt);
+  }
+
+  function toggleAddMemberCard(forceState) {
+    isAddMemberOpen = typeof forceState === 'boolean' ? forceState : !isAddMemberOpen;
+    const card = document.getElementById('addMemberCard');
+    const btn = document.getElementById('btnToggleAddMember');
+
+    if (isAddMemberOpen) {
+      document.getElementById('newMemberName').value = '';
+      document.getElementById('newMemberPlatform').value = 'Shopee';
+      document.getElementById('newMemberPlatformCustom').value = '';
+      document.getElementById('newMemberPlatformCustom').style.display = 'none';
+      document.getElementById('newMemberDueDate').value = getDatePlusDays(30);
+      document.getElementById('newMemberAmount').value = '0';
+      document.getElementById('newMemberMonths').value = '1';
+      updateAddMemberTotalBadge();
+
+      card.style.display = 'block';
+      btn.textContent = '✕ Tutup';
+      btn.className = 'btn btn-dark-outline btn-sm';
+    } else {
+      card.style.display = 'none';
+      btn.textContent = '+ Anggota';
+      btn.className = 'btn btn-primary btn-sm';
+    }
+  }
+
+  function getMemberTotal(member) {
+    return (member.transactions || []).reduce((sum, tx) => sum + (Number(tx.amount) || 0), 0);
+  }
+
+  function getMemberRemaining(member) {
+    const total = getMemberTotal(member);
+    const paid = Number(member.paid) || 0;
+    return Math.max(0, total - paid);
+  }
+
+  function getPlatformBreakdown(transactions) {
+    const map = {};
+    (transactions || []).forEach(tx => {
+      const key = (tx.platform || 'Lainnya').trim();
+      if (!map[key]) {
+        map[key] = { platform: key, total: 0, count: 0, items: [] };
+      }
+      map[key].total += Number(tx.amount) || 0;
+      map[key].count += 1;
+      map[key].items.push(tx);
+    });
+    return Object.values(map);
+  }
+
+  function renderHome() {
+    activeMemberId = null;
+    isAddTxOpen = false;
+
+    document.getElementById('homeView').style.display = 'block';
+    document.getElementById('detailView').style.display = 'none';
+    document.getElementById('btnToggleAddMember').style.display = 'inline-flex';
+    document.getElementById('btnHeaderBack').style.display = 'none';
+    document.getElementById('headerTitle').textContent = 'AngsuranKu';
+    document.getElementById('headerSubtitle').textContent = `${members.length} anggota terdaftar`;
+
+    const query = (document.getElementById('searchInput').value || '').toLowerCase().trim();
+    const listEl = document.getElementById('memberList');
+    const filtered = members.filter(m => {
+      const matchName = m.name.toLowerCase().includes(query);
+      const matchPlat = (m.transactions || []).some(t => (t.platform || '').toLowerCase().includes(query));
+      return matchName || matchPlat;
+    });
+
+    if (members.length === 0) {
+      listEl.innerHTML = `
+        <div class="empty-state">
+          <div class="empty-title">Belum Ada Anggota</div>
+          <div class="empty-desc">Tekan tombol <strong>+ Anggota</strong> di pojok kanan atas untuk mulai mendata angsuran.</div>
+        </div>
+      `;
+      return;
+    }
+
+    if (filtered.length === 0) {
+      listEl.innerHTML = `<div class="empty-state"><div class="empty-desc">Anggota atau platform tidak ditemukan.</div></div>`;
+      return;
+    }
+
+    listEl.innerHTML = filtered.map(member => {
+      const total = getMemberTotal(member);
+      const rem = getMemberRemaining(member);
+      const txCount = (member.transactions || []).length;
+      return `
+        <div class="member-card" onclick="openMemberDetail('${member.id}')">
+          <div class="member-left">
+            <div class="member-avatar">${escapeHtml(getInitials(member.name))}</div>
+            <div class="member-texts">
+              <div class="member-name">${escapeHtml(member.name)}</div>
+              <div class="member-meta-line">
+                Total <strong>${formatRupiah(total)}</strong> • Sisa ${formatRupiah(rem)} (${member.months} Bln)
+              </div>
+            </div>
+          </div>
+          <div class="tagihan-pill">${txCount} Tagihan ›</div>
+        </div>
+      `;
+    }).join('');
+  }
+
+  function openMemberDetail(id) {
+    const member = members.find(m => m.id === id);
+    if (!member) return;
+    activeMemberId = id;
+    isAddMemberOpen = false;
+    document.getElementById('addMemberCard').style.display = 'none';
+
+    document.getElementById('homeView').style.display = 'none';
+    document.getElementById('detailView').style.display = 'block';
+    document.getElementById('btnToggleAddMember').style.display = 'none';
+    document.getElementById('btnHeaderBack').style.display = 'inline-flex';
+    document.getElementById('headerTitle').textContent = 'Kartu Tagihan';
+    document.getElementById('headerSubtitle').textContent = member.name;
+
+    const total = getMemberTotal(member);
+    const paid = Number(member.paid) || 0;
+    const remaining = Math.max(0, total - paid);
+    const pct = total > 0 ? Math.min(100, Math.round((paid / total) * 100)) : 0;
+
+    const breakdown = getPlatformBreakdown(member.transactions);
+    const platformSummaryHtml = breakdown.length > 0
+      ? `
+        <div class="panel-card">
+          <div class="panel-label">
+            <span>Ringkasan per Platform (${breakdown.length})</span>
+          </div>
+          <div class="plat-chips">
+            ${breakdown.map(b => `
+              <div class="plat-chip">
+                <span class="plat-dot" style="background:${getPlatformDotColor(b.platform)};"></span>
+                <span>${escapeHtml(b.platform)}${b.count > 1 ? ` (${b.count}x)` : ''}</span>
+                <span class="plat-amt">${formatCompactRp(b.total)}</span>
+              </div>
+            `).join('')}
+          </div>
+        </div>
+      `
+      : '';
+
+    const txHtml = (member.transactions && member.transactions.length > 0)
+      ? member.transactions.map(tx => `
+          <div class="tx-card ${tx.isPaid ? 'is-paid' : ''}">
+            <div class="tx-left">
+              <div class="tx-icon-box" style="${getPlatformBadgeStyle(tx.platform)}">
+                ${escapeHtml((tx.platform || '?').substring(0, 2).toUpperCase())}
+              </div>
+              <div class="tx-texts">
+                <div class="tx-name">${escapeHtml(tx.platform)}</div>
+                <div class="tx-sub"><strong>${formatRupiah(tx.amount)}</strong> • ${formatDateShort(tx.dueDate)}</div>
+              </div>
+            </div>
+            <div class="tx-right-actions">
+              <button type="button" class="lunas-btn ${tx.isPaid ? 'active' : ''}" onclick="confirmToggleTxLunas('${member.id}', '${tx.id}')">
+                ${tx.isPaid ? '✓ Lunas' : 'Lunas'}
+              </button>
+              <button type="button" class="trash-btn" title="Hapus Tagihan" onclick="confirmDeleteTx('${member.id}', '${tx.id}')">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/><path d="M10 11v6"/><path d="M14 11v6"/></svg>
+              </button>
+            </div>
+          </div>
+        `).join('')
+      : `<div class="empty-state" style="padding:18px;"><div class="empty-desc">Belum ada daftar tagihan.</div></div>`;
+
+    document.getElementById('detailView').innerHTML = `
+      <!-- HERO DETAIL CARD -->
+      <div class="hero-detail-card">
+        <div class="hero-top">
+          <div>
+            <div class="hero-name">${escapeHtml(member.name)}</div>
+            <div class="hero-tenor">Tenor ${member.months} Bulan</div>
+          </div>
+          <button type="button" class="btn btn-sm" style="background:rgba(255,255,255,0.14); color:#fff; border:1px solid rgba(255,255,255,0.22);" onclick="toggleAddTxCard()">
+            ${isAddTxOpen ? 'Tutup' : '+ Transaksi'}
+          </button>
+        </div>
+
+        <div class="hero-grid">
+          <div class="hero-cell">
+            <div class="hero-cell-label">Total</div>
+            <div class="hero-cell-val c-total">${formatRupiah(total)}</div>
+          </div>
+          <div class="hero-cell">
+            <div class="hero-cell-label">Dibayar</div>
+            <div class="hero-cell-val c-paid">${formatRupiah(paid)}</div>
+          </div>
+          <div class="hero-cell">
+            <div class="hero-cell-label">Sisa</div>
+            <div class="hero-cell-val c-rem">${formatRupiah(remaining)}</div>
+          </div>
+        </div>
+
+        <div class="hero-prog-head">
+          <span>Progres Pembayaran</span>
+          <span>${pct}%</span>
+        </div>
+        <div class="hero-prog-track">
+          <div class="hero-prog-fill" style="width:${pct}%;"></div>
+        </div>
+      </div>
+
+      <!-- INLINE ADD TRANSACTION CARD (Matches Screenshot 6) -->
+      <div id="addTxCard" class="inline-form-card" style="display:${isAddTxOpen ? 'block' : 'none'};">
+        <div class="inline-form-head">
+          <div>
+            <div class="inline-form-title">Tambah Transaksi Tagihan Baru</div>
+            <div class="inline-form-sub">Catat tagihan sumber baru untuk ${escapeHtml(member.name)}</div>
+          </div>
+        </div>
+
+        <div class="field-group">
+          <label>Sumber transaksi</label>
+          <select class="dark-select" id="txPlatform" onchange="toggleCustomInput('txPlatform', 'txPlatformCustom')">
+            <option value="Shopee">Shopee</option>
+            <option value="Kredivo">Kredivo</option>
+            <option value="TikTok">TikTok</option>
+            <option value="Akulaku">Akulaku</option>
+            <option value="Pinjam Cash">Pinjam Cash</option>
+            <option value="Lainnya">Lainnya (Ketik Manual)</option>
+          </select>
+          <input type="text" class="dark-input" id="txPlatformCustom" placeholder="Nama sumber transaksi..." style="display:none; margin-top:7px;">
+        </div>
+
+        <div class="field-group">
+          <label>Periode / Keterangan</label>
+          <input type="text" class="dark-input" id="txPeriod" value="${getCurrentMonthYearLabel()}" placeholder="Contoh: Mei 2026">
+        </div>
+
+        <div class="field-group">
+          <label>Tanggal jatuh tempo</label>
+          <input type="date" class="dark-input" id="txDueDate" value="${getDatePlusDays(30)}">
+        </div>
+
+        <div class="field-group">
+          <label>Nominal tagihan (Rp)</label>
+          <div class="stepper-box">
+            <span class="stepper-prefix">Rp</span>
+            <input type="number" class="stepper-input" id="txAmount" min="0" value="300000">
+            <button type="button" class="stepper-btn" onclick="stepInput('txAmount', -50000, 0)">−</button>
+            <button type="button" class="stepper-btn" onclick="stepInput('txAmount', 50000, 0)">+</button>
+          </div>
+        </div>
+
+        <div class="form-footer-row">
+          <button type="button" class="btn btn-dark-outline btn-sm" onclick="toggleAddTxCard(false)">Batal</button>
+          <button type="button" class="btn btn-primary btn-sm" onclick="handleSaveTxClick()">✓ Simpan Tagihan</button>
+        </div>
+      </div>
+
+      ${platformSummaryHtml}
+
+      <!-- BARU DIBAYAR BERAPA -->
+      <div class="panel-card">
+        <div class="panel-label">
+          <span>Baru Dibayar Berapa</span>
+        </div>
+        <div class="paid-action-row">
+          <div class="stepper-box" style="flex:1;">
+            <span class="stepper-prefix">Rp</span>
+            <input type="number" class="stepper-input" id="paidInput" min="0" value="${paid}">
+            <button type="button" class="stepper-btn" onclick="stepInput('paidInput', -50000, 0)">−</button>
+            <button type="button" class="stepper-btn" onclick="stepInput('paidInput', 50000, 0)">+</button>
+          </div>
+          <button type="button" class="btn btn-success btn-sm" onclick="confirmUpdatePaid('${member.id}')">Simpan</button>
+        </div>
+      </div>
+
+      <!-- DAFTAR TAGIHAN -->
+      <div class="panel-card">
+        <div class="panel-label">
+          <span>Daftar Tagihan (${member.transactions.length})</span>
+        </div>
+        <div class="tx-list">
+          ${txHtml}
+        </div>
+      </div>
+
+      <!-- BOTTOM ACTIONS -->
+      <div class="bottom-stack">
+        <button type="button" class="btn btn-primary btn-block" onclick="confirmCopySummary('${member.id}')">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+          Salin Ringkasan Teks
+        </button>
+        <div class="grid-2">
+          <button type="button" class="btn btn-dark-outline" onclick="renderHome()">← Daftar Anggota</button>
+          <button type="button" class="btn btn-danger-soft" onclick="confirmDeleteMember('${member.id}')">Hapus Anggota</button>
+        </div>
+      </div>
+    `;
+  }
+
+  function toggleAddTxCard(forceState) {
+    isAddTxOpen = typeof forceState === 'boolean' ? forceState : !isAddTxOpen;
+    if (activeMemberId) {
+      openMemberDetail(activeMemberId);
+    }
+  }
+
+  function handleSaveMemberClick() {
+    const name = document.getElementById('newMemberName').value.trim();
+    const months = parseInt(document.getElementById('newMemberMonths').value, 10) || 1;
+    const platSelect = document.getElementById('newMemberPlatform').value;
+    const platCustom = document.getElementById('newMemberPlatformCustom').value.trim();
+    const platform = platSelect === 'Lainnya' ? (platCustom || 'Lainnya') : platSelect;
+    const amount = parseFloat(document.getElementById('newMemberAmount').value) || 0;
+    const dueDate = document.getElementById('newMemberDueDate').value;
+
+    if (!name) {
+      showToast('Nama anggota wajib diisi');
+      return;
+    }
+
+    showConfirmPopup(
+      'Konfirmasi Simpan Anggota',
+      `Simpan anggota "${name}" dengan tenor ${months} bulan?`,
+      () => {
+        const txs = amount > 0
+          ? [{ id: 'tx_' + Date.now(), platform, amount, dueDate, period: '', isPaid: false }]
+          : [];
+
+        members.push({
+          id: 'm_' + Date.now(),
+          name,
+          months,
+          paid: 0,
+          transactions: txs
+        });
+        saveData();
+        isAddMemberOpen = false;
+        document.getElementById('addMemberCard').style.display = 'none';
+        document.getElementById('btnToggleAddMember').textContent = '+ Anggota';
+        document.getElementById('btnToggleAddMember').className = 'btn btn-primary btn-sm';
+        renderHome();
+        showToast('Anggota berhasil disimpan');
+      }
+    );
+  }
+
+  function handleSaveTxClick() {
+    const member = members.find(m => m.id === activeMemberId);
+    if (!member) return;
+
+    const platSelect = document.getElementById('txPlatform').value;
+    const platCustom = document.getElementById('txPlatformCustom').value.trim();
+    const platform = platSelect === 'Lainnya' ? (platCustom || 'Lainnya') : platSelect;
+    const period = document.getElementById('txPeriod').value.trim();
+    const amount = parseFloat(document.getElementById('txAmount').value) || 0;
+    const dueDate = document.getElementById('txDueDate').value;
+
+    if (amount <= 0) {
+      showToast('Nominal tagihan harus lebih dari 0');
+      return;
+    }
+
+    showConfirmPopup(
+      'Konfirmasi Simpan Tagihan',
+      `Tambahkan tagihan ${platform} sebesar ${formatRupiah(amount)} untuk ${member.name}?`,
+      () => {
+        member.transactions.push({
+          id: 'tx_' + Date.now(),
+          platform,
+          period,
+          amount,
+          dueDate,
+          isPaid: false
+        });
+        saveData();
+        isAddTxOpen = false;
+        openMemberDetail(member.id);
+        showToast('Tagihan berhasil disimpan');
+      }
+    );
+  }
+
+  function confirmUpdatePaid(memberId) {
+    const member = members.find(m => m.id === memberId);
+    if (!member) return;
+    const newPaid = Math.max(0, parseFloat(document.getElementById('paidInput').value) || 0);
+
+    showConfirmPopup(
+      'Konfirmasi Simpan Pembayaran',
+      `Simpan nominal yang sudah dibayar sebesar ${formatRupiah(newPaid)} untuk ${member.name}?`,
+      () => {
+        member.paid = newPaid;
+        saveData();
+        openMemberDetail(member.id);
+        showToast('Pembayaran diperbarui');
+      },
+      'btn-success'
+    );
+  }
+
+  function confirmToggleTxLunas(memberId, txId) {
+    const member = members.find(m => m.id === memberId);
+    if (!member) return;
+    const tx = member.transactions.find(t => t.id === txId);
+    if (!tx) return;
+
+    const nextState = !tx.isPaid;
+    showConfirmPopup(
+      nextState ? 'Tandai Lunas' : 'Batalkan Status Lunas',
+      `Ubah status tagihan ${tx.platform} (${formatRupiah(tx.amount)}) menjadi ${nextState ? 'Lunas' : 'Belum Lunas'}?`,
+      () => {
+        tx.isPaid = nextState;
+        if (nextState) {
+          const totalPaidFromLunas = member.transactions
+            .filter(item => item.isPaid)
+            .reduce((s, item) => s + (Number(item.amount) || 0), 0);
+          if (totalPaidFromLunas > (Number(member.paid) || 0)) {
+            member.paid = totalPaidFromLunas;
+          }
+        }
+        saveData();
+        openMemberDetail(member.id);
+        showToast(nextState ? 'Ditandai Lunas' : 'Status Lunas dibatalkan');
+      },
+      'btn-success'
+    );
+  }
+
+  function confirmDeleteTx(memberId, txId) {
+    const member = members.find(m => m.id === memberId);
+    if (!member) return;
+    const tx = member.transactions.find(t => t.id === txId);
+    if (!tx) return;
+
+    showConfirmPopup(
+      'Konfirmasi Hapus Tagihan',
+      `Hapus tagihan ${tx.platform} (${formatRupiah(tx.amount)}) dari ${member.name}?`,
+      () => {
+        member.transactions = member.transactions.filter(t => t.id !== txId);
+        saveData();
+        openMemberDetail(member.id);
+        showToast('Tagihan dihapus');
+      },
+      'btn-danger-soft'
+    );
+  }
+
+  function confirmDeleteMember(memberId) {
+    const member = members.find(m => m.id === memberId);
+    if (!member) return;
+
+    showConfirmPopup(
+      'Konfirmasi Hapus Anggota',
+      `Hapus seluruh data anggota "${member.name}" beserta semua tagihannya?`,
+      () => {
+        members = members.filter(m => m.id !== memberId);
+        saveData();
+        renderHome();
+        showToast('Anggota dihapus');
+      },
+      'btn-danger-soft'
+    );
+  }
+
+  function buildSummaryText(member) {
+    const total = getMemberTotal(member);
+    const paid = Number(member.paid) || 0;
+    const remaining = Math.max(0, total - paid);
+    const breakdown = getPlatformBreakdown(member.transactions);
+
+    const lines = [
+      `*RINCIAN TAGIHAN ANGSURAN*`,
+      `Nama: *${member.name}*`,
+      `Tenor: ${member.months} Bulan`,
+      `--------------------------`
+    ];
+
+    if (breakdown.length === 0) {
+      lines.push(`- Belum ada tagihan`);
+    } else {
+      breakdown.forEach((group, idx) => {
+        lines.push(`${idx + 1}. *${group.platform}* (${formatRupiah(group.total)})`);
+        group.items.forEach(item => {
+          const statusTxt = item.isPaid ? ' [Lunas]' : '';
+          lines.push(`   • ${formatRupiah(item.amount)} (${formatDateShort(item.dueDate)})${statusTxt}`);
+        });
+      });
+    }
+
+    lines.push(`--------------------------`);
+    lines.push(`Total Tagihan : ${formatRupiah(total)}`);
+    lines.push(`Sudah Dibayar : ${formatRupiah(paid)}`);
+    lines.push(`Sisa Tagihan  : *${formatRupiah(remaining)}*`);
+
+    return lines.join('\n');
+  }
+
+  function confirmCopySummary(memberId) {
+    const member = members.find(m => m.id === memberId);
+    if (!member) return;
+
+    showConfirmPopup(
+      'Konfirmasi Salin Ringkasan',
+      `Salin ringkasan teks tagihan milik ${member.name}?`,
+      () => {
+        const text = buildSummaryText(member);
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text).then(() => {
+            showToast('Ringkasan teks berhasil disalin!');
+          }).catch(() => {
+            fallbackCopy(text);
+          });
+        } else {
+          fallbackCopy(text);
+        }
+      }
+    );
+  }
+
+  function fallbackCopy(text) {
+    const ta = document.createElement('textarea');
+    ta.value = text;
+    document.body.appendChild(ta);
+    ta.select();
+    document.execCommand('copy');
+    document.body.removeChild(ta);
+    showToast('Ringkasan teks berhasil disalin!');
+  }
+
+  function escapeHtml(str) {
+    return String(str)
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;');
+  }
+
+  loadData();
+  renderHome();
+</script>
+</body>
+</html>
